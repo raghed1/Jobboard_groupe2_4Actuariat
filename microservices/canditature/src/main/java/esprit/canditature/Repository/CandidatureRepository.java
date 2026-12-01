@@ -1,8 +1,17 @@
 package esprit.canditature.Repository;
 
-import esprit.canditature.entity.Candidature;
+import esprit.canditature.entity.Application;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface CandidatureRepository extends JpaRepository<Candidature, Long> {
-    boolean existsByCandidateIdAndJobId(Long candidateId , Long jobId);
+import java.util.List;
+
+public interface CandidatureRepository extends JpaRepository<Application, Long> {
+
+    boolean existsByCandidateIdAndJobId(Long candidateId, Long jobId);
+
+    List<Application> findByCandidateId(Long candidateId);
+
+    List<Application> findByJobId(Long jobId);
+
+    List<Application> findByCandidateIdAndJobId(Long candidateId, Long jobId);
 }

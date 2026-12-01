@@ -1,10 +1,20 @@
 package esprit.canditature.Service;
 
-import esprit.canditature.dto.CandidatureRequest;
-import esprit.canditature.dto.CandidatureResponse;
+import esprit.canditature.dto.ApplicationRequest;
+import esprit.canditature.dto.ApplicationResponse;
+import esprit.canditature.dto.ApplicationUpdateRequest;
+
+import java.util.List;
 
 public interface ICandidatureService {
 
+    List<ApplicationResponse> findAll(Long candidateId, Long jobId);
 
-    CandidatureResponse add(CandidatureRequest request);
+    ApplicationResponse findById(Long id);
+
+    ApplicationResponse create(ApplicationRequest request);
+
+    ApplicationResponse update(Long id, ApplicationUpdateRequest request);
+
+    void delete(Long id);
 }
