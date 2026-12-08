@@ -14,14 +14,17 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
+import org.springframework.beans.factory.annotation.Value;
 import java.net.URI;
 import java.util.List;
 
 @RestController
 @RequestMapping("/mic1/candidates")
 @Tag(name = "Candidates", description = "Manage candidates and link them to an address")
+
 public class CandidateController {
+    @Value("${server.port}")
+    private String serverPort;
 
     private final CandidateService candidateService;
 
@@ -103,5 +106,12 @@ public class CandidateController {
             content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     public CandidateResponse removeAddress(@Parameter(description = "Candidate id", example = "1") @PathVariable Long id) {
         return candidateService.removeAddress(id);
+    }
+
+    @GetMapping("/instance")
+    @Operation(summary = "Display the current candidate instance port")
+    public String getInstance() {
+        System.out.println("Requete recue par l'instance CANDIDAT : " + serverPort);
+        return "Hello from CANDIDAT! Instance port : " + serverPort;
     }
 }

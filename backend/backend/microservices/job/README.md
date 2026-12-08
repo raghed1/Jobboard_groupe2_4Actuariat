@@ -10,7 +10,7 @@ MySQL must be running on `localhost:3306` (user `root`, empty password by defaul
 mysql -u root -p < database/job_db.sql
 ```
 or import `database/job_db.sql` in phpMyAdmin / MySQL Workbench. It creates the `job_db`
-database, the `category` and `job` tables, and some sample data.
+database, the `category` and `JobResponse` tables, and some sample data.
 
 No local MySQL? `docker compose up -d` starts MySQL 8.4 on port 3306 and runs the script.
 
